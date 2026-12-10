@@ -13,3 +13,9 @@
 @media(max-width:600px){.about-panel{inset:100px 22px 125px}.giant-word{top:0;font-size:31vw}.about-copy{top:135px;right:0;width:100%;max-height:calc(100dvh - 365px);padding:20px;background:#fafaf8ed;border-radius:8px;backdrop-filter:blur(10px)}.about-copy h1{font-size:30px;margin:15px 0}.about-copy>p:not(.eyebrow){font-size:13px;line-height:1.7}.zero .about-copy{background:#111e}.about-services{font-size:8px}.about-work-link{font-size:10px}}
 @media(min-width:601px){.giant-word{font-size:22vw}}
 .about-copy:focus-visible{outline:1px solid #aaa;outline-offset:6px}
+@media(max-width:600px){header{background:#fafaf8;box-shadow:0 1px 0 #0000000a}.zero header{background:#080808}}
+
+/* Keep the original face recognizable if WebGL is unavailable. */
+.character-wrap{left:15%;width:70%;top:4%;height:92vh;max-height:none}
+.character{filter:none}
+@media(max-width:600px){.character-wrap{left:-8%;width:116%;top:17%;height:68vh}}
