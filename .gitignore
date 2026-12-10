@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.npm-cache/
+*.tsbuildinfo
+
+# Local configuration and secrets
+.env*
+!.env.example
+*.log

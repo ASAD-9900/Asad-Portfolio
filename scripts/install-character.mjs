@@ -1,0 +1,16 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+const source=process.argv[2];
+if(!source)throw new Error('Usage: node scripts/install-character.mjs path/to/character.glb');
+const bytes=await fs.readFile(source);
+if(bytes.length<20||bytes.readUInt32LE(0)!==0x46546c67||bytes.readUInt32LE(4)!==2||bytes.readUInt32LE(8)!==bytes.length)throw new Error('Expected a complete GLB v2 file.');
+const jsonLength=bytes.readUInt32LE(12);
+if(bytes.readUInt32LE(16)!==0x4e4f534a)throw new Error('Missing GLB JSON chunk.');
+const model=JSON.parse(bytes.subarray(20,20+jsonLength).toString());
+if(!model.meshes?.length)throw new Error('The GLB contains no meshes.');
+if(model.buffers?.some(b=>b.uri)||model.images?.some(i=>i.uri&&!i.uri.startsWith('data:')))throw new Error('Export a self-contained GLB with embedded textures and buffers.');
+const target=path.resolve('public/models/asad-character.glb');
+await fs.mkdir(path.dirname(target),{recursive:true});
+await fs.writeFile(target,bytes);
+await fs.writeFile('src/experience/character-asset.ts',"export const characterAsset: { modelUrl: string | null; yaw: number } = {modelUrl:'/models/asad-character.glb',yaw:0};\n");
+console.log(`Installed ${model.meshes.length} meshes with ${model.materials?.length??0} materials (${(bytes.length/1024/1024).toFixed(2)} MB). Inspect front, profile, and back in the browser before acceptance.`);
