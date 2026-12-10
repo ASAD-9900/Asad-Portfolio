@@ -6,10 +6,10 @@ import {categories,projects,Project} from '../content/projects';
 import {SoundEngine} from '../lib/audio';
 const Scene=dynamic(()=>import('./Scene'),{ssr:false});
 export default function Portfolio({initialView='Works'}:{initialView?:string}){
- const [view,setView]=useState(initialView),[category,setCategory]=useState('Featured work'),[zero,setZero]=useState(false),[sound,setSound]=useState(false),[paused,setPaused]=useState(false),[list,setList]=useState(false),[project,setProject]=useState<Project|null>(null),[loaded,setLoaded]=useState(false),[menu,setMenu]=useState(false),[time,setTime]=useState(''),[soundError,setSoundError]=useState(''),[sceneReady,setSceneReady]=useState(false);
+ const [view,setView]=useState(initialView),[category,setCategory]=useState('Featured work'),[zero,setZero]=useState(false),[sound,setSound]=useState(true),[paused,setPaused]=useState(false),[list,setList]=useState(false),[project,setProject]=useState<Project|null>(null),[loaded,setLoaded]=useState(false),[menu,setMenu]=useState(false),[time,setTime]=useState(''),[soundError,setSoundError]=useState(''),[sceneReady,setSceneReady]=useState(false);
  useEffect(()=>{document.title=view==="Works"?"Asad — SEO portfolio":`${view} Asad — SEO portfolio`},[view]);
  const ready=useCallback(()=>{setSceneReady(true);setLoaded(true)},[]);
- const progress=useRef(0),character=useRef<HTMLDivElement>(null),modal=useRef<HTMLDialogElement>(null),audio=useRef<SoundEngine|null>(null),returnFocus=useRef<HTMLElement|null>(null),touch=useRef(0);
+ const progress=useRef(0),character=useRef<HTMLDivElement>(null),modal=useRef<HTMLDialogElement>(null),audio=useRef<SoundEngine|null>(null),soundWanted=useRef(true),returnFocus=useRef<HTMLElement|null>(null),touch=useRef(0);
  useEffect(()=>{audio.current=new SoundEngine();const reduce=matchMedia('(prefers-reduced-motion: reduce)');setPaused(reduce.matches);const onChange=()=>setPaused(reduce.matches);reduce.addEventListener('change',onChange);const timer=setTimeout(()=>setLoaded(true),5000);const clock=()=>setTime(new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}));clock();const interval=setInterval(clock,30000);const visible=()=>document.hidden?audio.current?.suspend():audio.current?.resume();document.addEventListener('visibilitychange',visible);return()=>{clearTimeout(timer);clearInterval(interval);audio.current?.dispose();document.removeEventListener('visibilitychange',visible);reduce.removeEventListener('change',onChange)}},[]);
  useEffect(()=>{if(!loaded||paused)return;const animation=gsap.fromTo('.intro, .filters, .about-panel, .concept-panel, .contact-panel',{opacity:0,y:20},{opacity:1,y:0,duration:.65,stagger:.07,ease:'power3.out'});return()=>{animation.kill()}},[view,category,loaded,paused]);
  useEffect(()=>{if(project){modal.current?.showModal();audio.current?.setProjectOpen(true);if(!paused)gsap.fromTo('.modal-shell',{opacity:0,y:28},{opacity:1,y:0,duration:.45,ease:'power3.out'});document.body.style.overflow='hidden'}else{modal.current?.close();audio.current?.setProjectOpen(false);document.body.style.overflow='';returnFocus.current?.focus()}},[project]);
@@ -17,10 +17,19 @@ export default function Portfolio({initialView='Works'}:{initialView?:string}){
  const open=useCallback((p:Project)=>{returnFocus.current=document.activeElement as HTMLElement;setProject(p);history.pushState({portfolio:true},'',`/projects/${p.id}`);},[]);
  function close(){setProject(null);if(history.state?.portfolio)history.back();else history.replaceState(null,'','/')}
  function nav(next:string){if(next!==view){const url=next==='About'?'/about':next==='Works'?'/':'/?view='+next.toLowerCase();history.pushState({view:next},'',url)}setView(next);setMenu(false)}
- async function toggleSound(){try{const enabled=await audio.current?.toggle();setSound(!!enabled);setSoundError('')}catch{setSoundError('Audio unavailable. Try again.')}}
+ async function toggleSound(){
+  if(sound){soundWanted.current=false;setSound(false);if(audio.current?.enabled)await audio.current.toggle();return}
+  soundWanted.current=true;
+  try{const enabled=await audio.current?.toggle();setSound(!!enabled);setSoundError('')}catch{setSoundError('Audio unavailable. Try again.')}
+ }
+ function unlockSound(event:React.SyntheticEvent<HTMLElement>){
+  if(!soundWanted.current||audio.current?.enabled||!audio.current||event.target instanceof Element&&event.target.closest('.sound'))return;
+  if(event.type==='keydown'&&!['Enter',' '].includes((event.nativeEvent as KeyboardEvent).key))return;
+  void audio.current.toggle().then(enabled=>{if(enabled&&!soundWanted.current)void audio.current?.toggle()}).catch(()=>setSoundError('Audio unavailable. Try again.'));
+ }
  function clickSound(event:React.MouseEvent<HTMLElement>){const target=event.target instanceof Element?event.target.closest('button,a'):null;if(!target||target.hasAttribute('disabled')||target.getAttribute('data-sound')==='none')return;const cue=target.getAttribute('data-sound');audio.current?.cue(cue==='open'?'open':cue==='close'?'close':cue==='filter'?'filter':cue==='gravity'?'gravity':'click')}
  const filtered=projects.filter(p=>category==='Featured work'||p.category===category);
- return <main onClickCapture={clickSound} className={`${zero?'zero ':''}${!loaded?'loading ':''}${paused?'paused ':''}`}>
+ return <main onClickCapture={clickSound} onPointerDownCapture={unlockSound} onKeyDownCapture={unlockSound} className={`${zero?'zero ':''}${!loaded?'loading ':''}${paused?'paused ':''}`}>
  <a className="skip" href={view==="About"?"#about-heading":"#project-index"}>{view==="About"?"Skip to About content":"Skip to project list"}</a>
  <div className="loader" aria-hidden={loaded}><span>ASAD<span className="loader-star">✳</span></span><small>ASSEMBLING MY UNIVERSE</small></div>
  <header><button className="brand" onClick={()=>nav('Works')} aria-label="Asad home">a<span>↗</span></button><div className="local-time">LOCAL TIME <b>{time}</b><span> AVAILABLE WORLDWIDE ↗</span></div><nav aria-label="Main navigation">{['Works','About','Concepts','Contact'].map(v=><button key={v} onClick={()=>nav(v)} aria-current={view===v?'page':undefined}>{v}</button>)}</nav><button className={`sound ${sound?'playing':''}`} aria-pressed={sound} data-sound="none" onClick={toggleSound}>SOUND {sound?'ON':'OFF'} <span className="equalizer"><i/><i/><i/><i/></span></button></header>
