@@ -1,10 +1,10 @@
-export const categories=['Featured work','Branding','Digital','Social media','Music','Experiments'];
+export const categories=['Featured work','Keyword research','Technical SEO','Content strategy'];
 export const projects=[
- {id:'orbit',title:'ORBIT',subtitle:'An identity in constant motion.',category:'Branding',color:'#e2ff53',ink:'#131313',year:'Concept 01',kind:'festival identity'},
- {id:'forma',title:'forma',subtitle:'Objects for a different everyday.',category:'Digital',color:'#fa563d',ink:'#3b1612',year:'Concept 02',kind:'digital experience'},
- {id:'pulse',title:'PULSE',subtitle:'Feel the frequency.',category:'Music',color:'#262057',ink:'#d0b4ff',year:'Concept 03',kind:'music & culture'},
- {id:'northline',title:'NORTH\nLINE',subtitle:'A new perspective on progress.',category:'Branding',color:'#b8d0e5',ink:'#173849',year:'Concept 04',kind:'brand direction'},
- {id:'frame',title:'FRAME / 01',subtitle:'Stories made to stand out.',category:'Social media',color:'#f4b6d0',ink:'#551f3f',year:'Concept 05',kind:'social campaign'},
- {id:'mono',title:'M—L',subtitle:'Less noise. More meaning.',category:'Experiments',color:'#e7e5df',ink:'#151515',year:'Concept 06',kind:'identity study'}
+ {id:'orbit',title:'ORBIT',subtitle:'Find a festival by city and date.',brief:'Group festival queries by location, date and ticket intent. Use the groups to decide which questions belong on the event page.',category:'Keyword research',color:'#e2ff53',ink:'#131313',year:'Concept 01',kind:'event search intent'},
+ {id:'forma',title:'forma',subtitle:'Make the product catalogue crawlable.',brief:'Trace links from category pages to products and inspect filtered URLs for duplicate paths. Prioritize fixes that help crawlers reach the main collection.',category:'Technical SEO',color:'#fa563d',ink:'#3b1612',year:'Concept 02',kind:'crawl audit'},
+ {id:'pulse',title:'PULSE',subtitle:'Build a guide around listener questions.',brief:'Map discovery queries to an artist guide. Outline sections for first-time listeners and connect them to relevant release pages.',category:'Content strategy',color:'#262057',ink:'#d0b4ff',year:'Concept 03',kind:'editorial brief'},
+ {id:'northline',title:'NORTH\nLINE',subtitle:'Map local searches to landing pages.',brief:'Compare service and location modifiers. Assign each distinct search intent to a page and flag overlapping pages for review.',category:'Keyword research',color:'#b8d0e5',ink:'#173849',year:'Concept 04',kind:'local keyword map'},
+ {id:'frame',title:'FRAME / 01',subtitle:'Turn search intent into an article outline.',brief:'Compare informational and commercial queries about photography. Draft an outline that helps readers choose their first camera setup.',category:'Content strategy',color:'#f4b6d0',ink:'#551f3f',year:'Concept 05',kind:'content planning'},
+ {id:'mono',title:'M—L',subtitle:'Resolve competing versions of a page.',brief:'Review redirects, canonical tags and sitemap entries for a fictional catalogue. Document which URL should appear in search for each product.',category:'Technical SEO',color:'#e7e5df',ink:'#151515',year:'Concept 06',kind:'indexation review'}
 ];
 export type Project=typeof projects[number];

@@ -19,3 +19,19 @@
 .character-wrap{left:15%;width:70%;top:4%;height:92vh;max-height:none}
 .character{filter:none}
 @media(max-width:600px){.character-wrap{left:-8%;width:116%;top:17%;height:68vh}}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .face-hover canvas{cursor:none}
+ .face-hover::after{
+  content:"";position:absolute;left:var(--cursor-x);top:var(--cursor-y);
+  width:18px;height:18px;border:2px solid white;border-radius:50%;
+  margin:-9px 0 0 -9px;pointer-events:none;mix-blend-mode:difference;
+  box-shadow:-3px 1px #ff387d,3px -1px #35dfff;
+  animation:cursor-glitch .65s steps(1,end) infinite
+ }
+ @keyframes cursor-glitch{
+  0%,30%,100%{transform:translate(0);clip-path:inset(0)}
+  12%{transform:translateX(4px);clip-path:inset(5% 0 35%)}
+  20%{transform:translateX(-3px);clip-path:inset(38% 0 2%)}
+ }
+}
