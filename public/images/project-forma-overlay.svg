@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+ <defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#061f10" stop-opacity=".5"/><stop offset=".42" stop-color="#061f10" stop-opacity="0"/><stop offset="1" stop-color="#061f10" stop-opacity=".45"/></linearGradient></defs>
+ <rect width="1024" height="1024" fill="url(#shade)"/>
+ <text x="38" y="47" fill="#d7ff35" font-family="Arial,sans-serif" font-size="18" font-weight="bold" letter-spacing="3">ASAD / SEO CASE STUDY</text>
+ <text x="952" y="47" text-anchor="end" fill="#d7ff35" font-family="Arial,sans-serif" font-size="18" font-weight="bold">01 / 06</text>
+ <text x="28" y="161" fill="#e7ff5b" font-family="Arial,sans-serif" font-size="110" font-weight="900" letter-spacing="-8">GROCERY</text>
+ <text x="28" y="257" fill="#e7ff5b" font-family="Arial,sans-serif" font-size="110" font-weight="900" letter-spacing="-8">GROWTH</text>
+ <line x1="38" y1="913" x2="986" y2="913" stroke="#d7ff35" stroke-width="3"/>
+ <text x="38" y="957" fill="#e7ff5b" font-family="Arial,sans-serif" font-size="28" font-weight="bold">+61% CLICKS</text>
+ <text x="986" y="957" text-anchor="end" fill="#e7ff5b" font-family="Arial,sans-serif" font-size="20" font-weight="bold" letter-spacing="2">CANADIAN ONLINE GROCERY</text>
+</svg>
